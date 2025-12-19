@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RAKIB VIP HACK</title>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 1;
+        }
+
+        /* মড বক্স স্টাইল */
+        .box {
+            width: 120px;
+            height: auto;
+            background: linear-gradient(135deg, #0f0f1e, #1a1a2e);
+            border: 2px solid #00ffff;
+            border-radius: 16px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+            color: #00ffff;
+            text-align: center;
+            padding: 10px 5px;
+            position: fixed;
+            top: 80px;
+            left: 50px;
+            z-index: 9999;
+            cursor: move;
+            user-select: none;
+            backdrop-filter: blur(8px);
+            touch-action: none;
+        }
+
+        /* স্ক্রিন লক স্টাইল */
+        #adminLockScreen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 100000;
+            color: red;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #adminLockScreen img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        /* অন্যান্য স্টাইল */
+        .title {
+            font-size: 12px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .countdown {
+            font-size: 18px;
+            color: #ffff00;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .signal {
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        .big {
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .small {
+            color: #ff0055;
+            text-shadow: 0 0 10px #ff0055;
+        }
+    </style>
+</head>
+
+<body>
+
+    <iframe src="https://cklottery.cc/"></iframe>
+
+    <div id="adminLockScreen">
+        <div style="border: 2px solid red; padding: 20px; border-radius: 10px;">
+            ⚠️ DEVICE LOCKED ⚠️<br>
+            <span style="font-size: 14px; color: white; margin-top: 10px; display:block;">Contact Admin to Unlock @OWNER_RAKIB_VAI_1</span>
+        </div>
+    </div>
+
+    <div class="box" id="signalBox">
+
+        <div id="signalPart">
+            <div class="title">RAKIB VIP HACK</div>
+            <div id="currentTime" style="font-size:10px; color:#aaa;">--:--</div>
+            <div class="countdown"><span id="countdown">30</span>s</div>
+            <div class="signal" id="predicted">WAIT</div>
+        </div>
+
+    </div>
+
+    <script>
+        // ১. Firebase কনফিগারেশন
+        const firebaseConfig = {
+            apiKey: "AIzaSyDjxcxHt-TAkKewz_sB_ilNbDFG4hzA3rY",
+            authDomain: "ga6-6f150.firebaseapp.com",
+            databaseURL: "https://ga6-6f150-default-rtdb.firebaseio.com",
+            projectId: "ga6-6f150",
+            storageBucket: "ga6-6f150.firebasestorage.app",
+            messagingSenderId: "533736309746",
+            appId: "1:533736309746:web:caf7113e8a984259d5e16b"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // ডিভাইস ID তৈরি (ব্রাউজারে সেভ থাকবে)
+        let deviceID = localStorage.getItem('ss_device_id');
+        if (!deviceID) {
+            deviceID = 'user_' + Math.floor(Math.random() * 1000000);
+            localStorage.setItem('ss_device_id', deviceID);
+        }
+
+        // ২. অনলাইন স্ট্যাটাস ট্র্যাকিং
+        const userRef = db.ref('active_users/' + deviceID);
+        userRef.onDisconnect().remove(); // ডিসকানেক্ট হলে ডিলিট হবে
+        userRef.set({
+            status: "online",
+            lastSeen: firebase.database.ServerValue.TIMESTAMP,
+            device: navigator.userAgent
+        });
+
+        // ৩. এডমিন লক লিসেনার (রিয়েলটাইম)
+        db.ref('admin_controls/is_locked').on('value', (snapshot) => {
+            const isLocked = snapshot.val();
+            const lockScreen = document.getElementById('adminLockScreen');
+            if (isLocked === true) {
+                lockScreen.style.display = "flex";
+                document.getElementById('signalBox').style.display = "none";
+            } else {
+                lockScreen.style.display = "none";
+                document.getElementById('signalBox').style.display = "block";
+            }
+        });
+
+        // ৪. টাইমার এবং মড লজিক
+        function startTimer() {
+            setInterval(() => {
+                const now = new Date();
+                document.getElementById('currentTime').innerText = now.toLocaleTimeString();
+                const seconds = now.getSeconds();
+                const remain = 30 - (seconds % 30);
+                document.getElementById('countdown').innerText = remain < 10 ? "0" + remain : remain;
+
+                if (remain === 28) generateSignal();
+                if (remain === 30 || remain === 1) document.getElementById('predicted').innerText = "WAIT";
+            }, 1000);
+        }
+
+        function generateSignal() {
+            const types = ["BIG", "SMALL"];
+            const res = types[Math.floor(Math.random() * types.length)];
+            const el = document.getElementById('predicted');
+            el.innerText = res;
+            el.className = "signal " + (res === "BIG" ? "big" : "small");
+        }
+
+        // **পরিবর্তন:** পেজ লোড হওয়ার সাথে সাথে টাইমার শুরু হবে (লগইন বাদ দেওয়া হয়েছে)
+        startTimer();
+
+        // ৫. ড্র্যাগ লজিক
+        const box = document.getElementById("signalBox");
+        let isDragging = false,
+            startX, startY, initialLeft, initialTop;
+
+        box.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            initialLeft = box.offsetLeft;
+            initialTop = box.offsetTop;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            let dx = e.touches[0].clientX - startX;
+            let dy = e.touches[0].clientY - startY;
+            box.style.left = (initialLeft + dx) + "px";
+            box.style.top = (initialTop + dy) + "px";
+        });
+
+        window.addEventListener('touchend', () => isDragging = false);
+    </script>
+</body>
+
+</html>
